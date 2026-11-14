@@ -14,6 +14,8 @@ public class TurnLeft90DegreesCommand extends BaseCommand {
     double currentRotation;
     double error;
     double power;
+    double velocity;
+    double prevError;
 
     @Inject
     public TurnLeft90DegreesCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose) {
@@ -30,12 +32,14 @@ public class TurnLeft90DegreesCommand extends BaseCommand {
     public void execute() {
         currentRotation = pose.getCurrentHeading().getDegrees();
         error = goalRotation - currentRotation;
-        power = 0.006 * error;
+        power = 0.15 * error - 1 * velocity;
         drive.tankDrive(-power, power);
+        velocity = prevError - error;
+        prevError = error;
     }
 
     @Override
     public boolean isFinished(){
-        return (error <= 1);
+        return (error <= 0.1 && velocity <= 0.05);
     }
 }
