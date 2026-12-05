@@ -1,5 +1,6 @@
 package competition.injection.components;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import competition.injection.modules.CompetitionModule;

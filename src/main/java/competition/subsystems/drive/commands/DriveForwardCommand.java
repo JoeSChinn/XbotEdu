@@ -20,10 +20,11 @@ public class DriveForwardCommand extends BaseCommand {
 
 
     @Inject
-    public DriveForwardCommand(double distance) {
+    public DriveForwardCommand(DriveSubsystem driveSubsystem, PoseSubsystem poseSubsystem, double distance) {
+        this.pose = poseSubsystem;
+        this.drive = driveSubsystem;
         targetDistance = distance + pose.getPosition();
     }
-
 
     @Override
     public void execute() {
@@ -35,4 +36,8 @@ public class DriveForwardCommand extends BaseCommand {
         prevError = error;
     }
 
+    @Override
+    public boolean isFinished(){
+        return targetDistance - currentPosition <= 0.01;
+    }
 }
