@@ -25,13 +25,13 @@ public class TurnLeft90DegreesCommand extends BaseCommand {
 
     @Override
     public void initialize() {
-        goalRotation = pose.getCurrentHeading().getDegrees() + 90;
+        goalRotation = Math.IEEEremainder(pose.getCurrentHeading().getDegrees(), 360) + 90;
     }
 
     @Override
     public void execute() {
         currentRotation = pose.getCurrentHeading().getDegrees();
-        error = goalRotation - currentRotation;
+        error = Math.IEEEremainder(goalRotation - currentRotation, 360);
         power = 0.15 * error - 1 * velocity;
         drive.tankDrive(-power, power);
         velocity = prevError - error;

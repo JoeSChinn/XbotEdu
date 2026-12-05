@@ -9,11 +9,18 @@ import competition.subsystems.drive.commands.TurnLeft90DegreesCommand;
 
 public class DriveInSquareCommandGroup extends BaseSequentialCommandGroup {
 
-    public DriveInSquareCommandGroup(DriveSubsystem driveSubsystem, PoseSubsystem poseSubsystem,
+    public DriveInSquareCommandGroup(DriveSubsystem driveSubsystem,
                                      DriveForwardCommand driveForwardCommand,
                                      TurnLeft90DegreesCommand turnLeft90DegreesCommand) {
         var driveInSquare = new SequentialCommandGroup(
-
+            driveForwardCommand,
+                turnLeft90DegreesCommand,
+                driveForwardCommand,
+                turnLeft90DegreesCommand,
+                driveForwardCommand,
+                turnLeft90DegreesCommand,
+                driveForwardCommand,
+                turnLeft90DegreesCommand
         );
     }
 }
