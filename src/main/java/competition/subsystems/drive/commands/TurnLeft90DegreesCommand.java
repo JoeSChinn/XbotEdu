@@ -32,7 +32,7 @@ public class TurnLeft90DegreesCommand extends BaseCommand {
     public void execute() {
         currentRotation = pose.getCurrentHeading().getDegrees();
         error = Math.IEEEremainder(goalRotation - currentRotation, 360);
-        power = 0.15 * error - 1 * velocity;
+        power = 0.10 * error - 1.5 * velocity;
         drive.tankDrive(-power, power);
         velocity = prevError - error;
         prevError = error;

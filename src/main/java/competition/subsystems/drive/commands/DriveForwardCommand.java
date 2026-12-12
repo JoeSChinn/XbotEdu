@@ -17,15 +17,20 @@ public class DriveForwardCommand extends BaseCommand {
     double velocity;
     double prevError;
     double power;
+    double startDistance;
 
 
     @Inject
     public DriveForwardCommand(DriveSubsystem driveSubsystem, PoseSubsystem poseSubsystem, double distance) {
         this.pose = poseSubsystem;
         this.drive = driveSubsystem;
-        targetDistance = distance + pose.getPosition();
+        startDistance = distance;
     }
-
+    @Override
+    public void initialize() {
+        targetDistance = startDistance;
+        targetDistance += pose.getPosition();
+    }
     @Override
     public void execute() {
         currentPosition = pose.getPosition();
@@ -37,7 +42,7 @@ public class DriveForwardCommand extends BaseCommand {
     }
 
     @Override
-    public boolean isFinished(){
-        return targetDistance - currentPosition <= 0.01;
+    public boolean isFinished() {
+        return (error <= 0.1 && velocity <= 0.002);
     }
 }
